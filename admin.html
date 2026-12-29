@@ -60,9 +60,9 @@
     /></noscript>
     <!-- End Meta Pixel Code -->
 
-    <script src="js/system-watchdog.js?v=33.77"></script>
-    <script src="js/security-shield.js?v=33.77"></script>
-    <link rel="stylesheet" href="css/style.css?v=33.77">
+    <script src="js/system-watchdog.js?v=33.78"></script>
+    <script src="js/security-shield.js?v=33.78"></script>
+    <link rel="stylesheet" href="css/style.css?v=33.78">
     <style>
         :root {
             --primary-gold: #0284c7;
@@ -531,7 +531,7 @@
                     <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.78em; color: #334155; margin-top: 3px; background: #f0f9ff; border: 1px solid #bae6fd; padding: 2px 10px; border-radius: 20px;">
                         <span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #10b981;"></span>
                         <span>الإصدار المعتمد:</span>
-                        <strong style="color: #0369a1; font-family: monospace, sans-serif; font-size: 1.06em; font-weight: 900;">v33.77</strong>
+                        <strong style="color: #0369a1; font-family: monospace, sans-serif; font-size: 1.06em; font-weight: 900;">v33.78</strong>
                     </div>
                 </div>
             </div>
@@ -550,8 +550,8 @@
                         <span id="health-badge-icon">🛡️</span>
                         <span id="health-badge-text">درع المراقبة</span>
                     </button>
-                    <button type="button" id="btn-broadcast-version-global" onclick="handleUnifiedUpdateAndBroadcast()" class="btn-header" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); border: 1.5px solid #047857; color: #ffffff; font-weight: 900; padding: 9px 14px; font-size: 0.85em; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);" title="تحديث الكاش، ومزامنة السحابة، وبث التحديث العالمي (v33.77) لجميع الأجهزة والهواتف حول العالم بضغطة واحدة">
-                        <span>🚀</span> تحديث وبث الإصدار (v33.77)
+                    <button type="button" id="btn-broadcast-version-global" onclick="handleUnifiedUpdateAndBroadcast()" class="btn-header" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); border: 1.5px solid #047857; color: #ffffff; font-weight: 900; padding: 9px 14px; font-size: 0.85em; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);" title="تحديث الكاش، ومزامنة السحابة، وبث التحديث العالمي (v33.78) لجميع الأجهزة والهواتف حول العالم بضغطة واحدة">
+                        <span>🚀</span> تحديث وبث الإصدار (v33.78)
                     </button>
                     <a href="index.html" class="btn-header admin-btn-front" style="background: #0284c7; color: #ffffff; padding: 9px 14px; font-size: 0.85em; font-weight: 800; text-decoration: none; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1.5px solid #0369a1;" title="فتح واجهة المراجعين">
                         🌐 واجهة المراجعين
@@ -2776,17 +2776,17 @@
     </div>
 
     <!-- اسكربتات إدارة قاعدة البيانات والمزامنة السحابية والذكاء الاصطناعي واستوديو الصور -->
-    <script src="js/clinic-patients-data.js?v=33.77"></script>
-    <script src="js/mqtt.min.js?v=33.77"></script>
-    <script src="js/cloud-sync.js?v=33.77"></script>
-    <script src="js/geo-tracker.js?v=33.77"></script>
-    <script src="js/database.js?v=33.77"></script>
-    <script src="js/exercise-image-studio.js?v=33.77"></script>
-    <script src="js/admin-engine.js?v=33.77"></script>
-    <script src="js/ai-config.js?v=33.77"></script>
-    <script src="js/ai-engine.js?v=33.77"></script>
-    <script src="js/whatsapp-dispatcher.js?v=33.77"></script>
-    <script src="js/mobile-alerts.js?v=33.77"></script>
+    <!-- بيانات المراجعين محمية في التخزين المحلي والسحابة الخاصة (تمت إزالة الملف الثابت المكشوف) -->
+    <script src="js/mqtt.min.js?v=33.78"></script>
+    <script src="js/cloud-sync.js?v=33.78"></script>
+    <script src="js/geo-tracker.js?v=33.78"></script>
+    <script src="js/database.js?v=33.78"></script>
+    <script src="js/exercise-image-studio.js?v=33.78"></script>
+    <script src="js/admin-engine.js?v=33.78"></script>
+    <script src="js/ai-config.js?v=33.78"></script>
+    <script src="js/ai-engine.js?v=33.78"></script>
+    <script src="js/whatsapp-dispatcher.js?v=33.78"></script>
+    <script src="js/mobile-alerts.js?v=33.78"></script>
 
     <script>
         // محرك صيانة وتطهير التخزين التلقائي لمنع تجاوز السعة (QuotaExceededError)
@@ -8333,18 +8333,28 @@ function copyAdminCode(code) {
             if (typeof renderMarketingAttributionAnalytics === 'function') renderMarketingAttributionAnalytics();
         }
 
-        function getSourceBadgeHtml(src, lastSrc, camp) {
-            const s = src || 'Unknown';
-            let bg = '#f1f5f9', fg = '#475569', br = '#cbd5e1';
-            if (s === 'Facebook Ads') { bg = '#eff6ff'; fg = '#1d4ed8'; br = '#93c5fd'; }
-            else if (s === 'Facebook Page') { bg = '#faf5ff'; fg = '#7e22ce'; br = '#d8b4fe'; }
-            else if (s === 'Facebook Groups') { bg = '#fffbeb'; fg = '#b45309'; br = '#fcd34d'; }
-            else if (s === 'Instagram') { bg = '#fdf2f8'; fg = '#be185d'; br = '#f9a8d4'; }
-            else if (s === 'Google') { bg = '#ecfdf5'; fg = '#047857'; br = '#6ee7b7'; }
-            else if (s === 'Direct') { bg = '#f8fafc'; fg = '#334155'; br = '#94a3b8'; }
+        function escapeHtml(str) {
+            return String(str === null || str === undefined ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+        window.escapeHtml = escapeHtml;
 
-            const campSub = camp ? `<div style="font-size:0.72em; color:#64748b; margin-top:2px;">🎯 ${camp}</div>` : '';
-            const lastSub = (lastSrc && lastSrc !== s && lastSrc !== 'Unknown') ? `<div style="font-size:0.7em; color:#0284c7;">آخر زيارة: ${lastSrc}</div>` : '';
+        function getSourceBadgeHtml(src, lastSrc, camp) {
+            const s = escapeHtml(src || 'Unknown');
+            let bg = '#f1f5f9', fg = '#475569', br = '#cbd5e1';
+            if (src === 'Facebook Ads') { bg = '#eff6ff'; fg = '#1d4ed8'; br = '#93c5fd'; }
+            else if (src === 'Facebook Page') { bg = '#faf5ff'; fg = '#7e22ce'; br = '#d8b4fe'; }
+            else if (src === 'Facebook Groups') { bg = '#fffbeb'; fg = '#b45309'; br = '#fcd34d'; }
+            else if (src === 'Instagram') { bg = '#fdf2f8'; fg = '#be185d'; br = '#f9a8d4'; }
+            else if (src === 'Google') { bg = '#ecfdf5'; fg = '#047857'; br = '#6ee7b7'; }
+            else if (src === 'Direct') { bg = '#f8fafc'; fg = '#334155'; br = '#94a3b8'; }
+
+            const campSub = camp ? `<div style="font-size:0.72em; color:#64748b; margin-top:2px;">🎯 ${escapeHtml(camp)}</div>` : '';
+            const lastSub = (lastSrc && lastSrc !== src && lastSrc !== 'Unknown') ? `<div style="font-size:0.7em; color:#0284c7;">آخر زيارة: ${escapeHtml(lastSrc)}</div>` : '';
             return `<span style="background:${bg}; color:${fg}; border:1px solid ${br}; padding:2px 8px; border-radius:6px; font-weight:800; font-size:0.78em; white-space:nowrap; display:inline-block;">${s}</span>${campSub}${lastSub}`;
         }
 
@@ -8416,23 +8426,23 @@ function copyAdminCode(code) {
 
                 const rawRef = String(r.transferRef || '').trim();
                 const isGenericRef = !rawRef || /^(?:حوالة محفظة أورانج|إعفاء إنساني معتمد|إعفاء إنساني مسجل)$/i.test(rawRef);
-                const methodLabel = (r.paymentMethod || 'محفظة أورانج موني').replace(/\s*\(صدقة جارية\)/g, '');
-                const methodDisplay = isGenericRef ? methodLabel : `${methodLabel} • <span style="color:#0369a1;font-weight:800;">${rawRef}</span>`;
+                const methodLabel = escapeHtml((r.paymentMethod || 'محفظة أورانج موني').replace(/\s*\(صدقة جارية\)/g, ''));
+                const methodDisplay = isGenericRef ? methodLabel : `${methodLabel} • <span style="color:#0369a1;font-weight:800;">${escapeHtml(rawRef)}</span>`;
                 const sourceDisplay = getSourceBadgeHtml(r.firstSource || 'Unknown', r.lastSource, r.campaignName);
 
                 return `
                     <tr style="border-bottom: 1px solid #e2e8f0; transition: background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='transparent'">
                         <td style="padding: 10px 12px; color: #64748b; font-family: monospace;">${idx + 1}</td>
-                        <td style="padding: 10px 12px; color: #334155; white-space: nowrap;">${dStr}</td>
-                        <td style="padding: 10px 12px; font-weight: bold; color: #0f172a;">${r.patientName}</td>
-                        <td style="padding: 10px 12px; color: #475569; font-family: monospace; direction: ltr; text-align: right;">${r.patientPhone || '--'}</td>
+                        <td style="padding: 10px 12px; color: #334155; white-space: nowrap;">${escapeHtml(dStr)}</td>
+                        <td style="padding: 10px 12px; font-weight: bold; color: #0f172a;">${escapeHtml(r.patientName)}</td>
+                        <td style="padding: 10px 12px; color: #475569; font-family: monospace; direction: ltr; text-align: right;">${escapeHtml(r.patientPhone || '--')}</td>
                         <td style="padding: 10px 12px; white-space: nowrap;">${tierBadge}</td>
                         <td style="padding: 10px 12px; font-weight: 900; white-space: nowrap; color: ${r.amount > 0 ? '#0369a1' : '#475569'}; font-family: monospace;">${r.amount > 0 ? r.amount + ' د.أ' : 'مجاناً'}</td>
                         <td style="padding: 10px 12px;">${sourceDisplay}</td>
                         <td style="padding: 10px 12px; color: #334155; font-size: 0.92em;">${methodDisplay}</td>
                         <td style="padding: 10px 12px; white-space: nowrap;">${statusBadge}</td>
                         <td style="padding: 10px 12px;">
-                            <span style="font-family: monospace; font-size: 1.1em; font-weight: 900; color: #0284c7; letter-spacing: 1.5px; background: rgba(56, 189, 248, 0.1); padding: 2px 8px; border-radius: 6px;">${r.pin}</span>
+                            <span style="font-family: monospace; font-size: 1.1em; font-weight: 900; color: #0284c7; letter-spacing: 1.5px; background: rgba(56, 189, 248, 0.1); padding: 2px 8px; border-radius: 6px;">${escapeHtml(r.pin)}</span>
                         </td>
                         <td style="padding: 10px 12px; text-align: center; white-space: nowrap;">
                             ${waUrl ? `
@@ -9566,13 +9576,13 @@ function copyAdminCode(code) {
 
         // 🚀 تحديث الكاش ومزامنة السحابة وبث التحديث العالمي بضغطة واحدة
         async function handleUnifiedUpdateAndBroadcast() {
-            if (confirm('🚀 تحديث وبث الإصدار (v33.77):\n\nهل تود تحديث الكاش المحلي، ومزامنة السجلات، وبث التحديث الجديد لكافة هواتف وأجهزة المراجعين المتصلة فوراً؟')) {
+            if (confirm('🚀 تحديث وبث الإصدار (v33.78):\n\nهل تود تحديث الكاش المحلي، ومزامنة السجلات، وبث التحديث الجديد لكافة هواتف وأجهزة المراجعين المتصلة فوراً؟')) {
                 // 1. بث التحديث السحابي الشامل
                 try {
                     if (window.SmartCloudSync && typeof SmartCloudSync.broadcastAppVersionUpdate === 'function') {
                         SmartCloudSync.broadcastAppVersionUpdate({
-                            version: 'v33.77',
-                            title: 'تحديث المنظومة (v33.77)',
+                            version: 'v33.78',
+                            title: 'تحديث المنظومة (v33.78)',
                             timestamp: Date.now()
                         });
                     }
@@ -9595,17 +9605,17 @@ function copyAdminCode(code) {
         }
         window.handleUnifiedUpdateAndBroadcast = handleUnifiedUpdateAndBroadcast;
 
-        // بث رسالة التحديث الجديد الشامل (v33.77) لجميع الأجهزة والهواتف المتصلة بالعالم فوراً
+        // بث رسالة التحديث الجديد الشامل (v33.78) لجميع الأجهزة والهواتف المتصلة بالعالم فوراً
         function handleBroadcastGlobalVersion() {
-            if (confirm('هل تود بث رسالة التحديث الجديد (الإصدار v33.77) الآن لجميع الهواتف والأجهزة المتصلة حول العالم؟\n\nسيصل إشعار التحديث وتحديث الكاش بالعد التنازلي التلقائي لكافة المراجعين.')) {
+            if (confirm('هل تود بث رسالة التحديث الجديد (الإصدار v33.78) الآن لجميع الهواتف والأجهزة المتصلة حول العالم؟\n\nسيصل إشعار التحديث وتحديث الكاش بالعد التنازلي التلقائي لكافة المراجعين.')) {
                 if (window.SmartCloudSync && typeof SmartCloudSync.broadcastAppVersionUpdate === 'function') {
                     SmartCloudSync.broadcastAppVersionUpdate({
-                        version: 'v33.77',
-                        title: 'تحديث المنظومة (v33.77)',
+                        version: 'v33.78',
+                        title: 'تحديث المنظومة (v33.78)',
                         timestamp: Date.now()
                     });
                 }
-                alert('🚀 تم بنجاح بث إشعار التحديث العالمي (v33.77) عبر شبكة البث اللحظي MQTT و NTFY لكافة الأجهزة!');
+                alert('🚀 تم بنجاح بث إشعار التحديث العالمي (v33.78) عبر شبكة البث اللحظي MQTT و NTFY لكافة الأجهزة!');
             }
         }
         window.handleBroadcastGlobalVersion = handleBroadcastGlobalVersion;
@@ -10074,7 +10084,7 @@ function copyAdminCode(code) {
 
 <script>
 // ==========================================================================
-// 🎨 محرك الأيقونات الطبية الحديثة SVG وضبط التباين التلقائي في لوحة القيادة السريرية (v33.77)
+// 🎨 محرك الأيقونات الطبية الحديثة SVG وضبط التباين التلقائي في لوحة القيادة السريرية (v33.78)
 // ==========================================================================
 (function initAdminMedicalSvgIconAndContrastEngine() {
     const P = {
@@ -10248,7 +10258,7 @@ function copyAdminCode(code) {
 <script>
 // ===== تحديث تلقائي للوحة الإدارة: تقارن إصدارها بإصدار الأداة المنشور (sw.js) وتحدّث نفسها =====
 (function () {
-    const ADMIN_VER = 'v33.77';
+    const ADMIN_VER = 'v33.78';
     window.ADMIN_VER = ADMIN_VER;
     let busy = false;
     async function check(force) {

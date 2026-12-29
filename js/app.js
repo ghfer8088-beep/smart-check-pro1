@@ -10,7 +10,7 @@
 })();
 
 // ==========================================================================
-// 🎨 محرك الأيقونات الطبية الحديثة SVG وضبط التباين التلقائي (Medical SVG Icon & Contrast Engine v33.77)
+// 🎨 محرك الأيقونات الطبية الحديثة SVG وضبط التباين التلقائي (Medical SVG Icon & Contrast Engine v33.78)
 // يحول كافة الأيقونات التفاعلية إلى أيقونات SVG طبية حديثة موحدة اللون (currentColor) دون أي تشتت لوني
 // ==========================================================================
 (function initMedicalSvgIconAndContrastEngine() {
@@ -276,6 +276,16 @@ window.safeStorageRemove = safeStorageRemove;
 // بيانات التواصل الخاصة بـ وداعاً للألم (تقنية الكايروبراكتيك اليدوية)
 const CLINIC_WHATSAPP_NUMBER = "962790360440";
 const CLINIC_WHATSAPP = `https://wa.me/${CLINIC_WHATSAPP_NUMBER}`;
+if (typeof window !== 'undefined' && typeof window.escapeHtml !== 'function') {
+    window.escapeHtml = function (str) {
+        return String(str === null || str === undefined ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    };
+}
 const CLINIC_PHONE = "+962 7 9036 0440";
 const CLINIC_FACEBOOK = "https://www.facebook.com/30minutes30/";
 
@@ -7774,7 +7784,7 @@ async function submitOrangeWalletPaymentNotification() {
                 message: `👤 المشترك: ${subName}\n📱 الهاتف: ${subPhone}\n📦 الباقة: ${pkgTitle}\n🩺 الشكوى: ${painArea}\n🔖 الحوالة: ${normRef}\n🔑 كود التفعيل: ${unlockPin}`,
                 priority: 5,
                 tags: ['bell', 'moneybag', 'key'],
-                click: 'https://smartchecktools.com/admin.html',
+                click: 'https://smartchecktools.com/',
                 actions: cleanDigits ? [{ action: 'view', label: '💬 إرسال الكود بالواتساب', url: waDirectUrl }] : undefined
             };
             fetch('https://ntfy.sh', {
@@ -8011,7 +8021,7 @@ async function submitHumanitarianFreeActivation() {
                 message: `👤 المستفيد: ${subName}\n📱 الهاتف: ${subPhone}\n🩺 الشكوى: ${painArea}\n📦 الباقة: رعاية إنسانية ❤️\n🔑 كود التفعيل: ${unlockPin}`,
                 priority: 5,
                 tags: ['seedling', 'hands', 'key'],
-                click: 'https://smartchecktools.com/admin.html',
+                click: 'https://smartchecktools.com/',
                 actions: cleanDigits ? [{ action: 'view', label: '💬 إرسال الكود بالواتساب', url: waDirectUrl }] : undefined
             };
             fetch('https://ntfy.sh', {
@@ -12264,7 +12274,7 @@ window.showAppUpdateNoticeBanner = showAppUpdateNoticeBanner;
 // ============================================================
 // 🔄 منظومة التحديث السلسة — هادئة تماماً، لا تقطع الجلسة ولا تفرض إعادة التحميل
 // ============================================================
-const CURRENT_APP_VERSION = 'v33.77';
+const CURRENT_APP_VERSION = 'v33.78';
 window.CURRENT_APP_VERSION = CURRENT_APP_VERSION;
 let _versionCheckInProgress = false;
 let _autoReloadTriggered = false;

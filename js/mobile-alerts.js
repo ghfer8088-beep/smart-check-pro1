@@ -374,7 +374,7 @@ const SmartMobileAlerts = (function() {
             message: alertMessage,
             priority: 5,
             tags: pkgInfo.isHumanitarian ? ['seedling', 'hands', 'key'] : ['bell', 'moneybag', 'key'],
-            click: 'https://smartchecktools.com/admin.html',
+            click: 'https://smartchecktools.com/',
             pin: finalCode,
             actions: actions
         });
@@ -412,7 +412,7 @@ const SmartMobileAlerts = (function() {
                      '🔑 كود التفعيل: 53035',
             priority: 5,
             tags: ['bell', 'moneybag', 'key', 'test_tube'],
-            click: 'https://smartchecktools.com/admin.html',
+            click: 'https://smartchecktools.com/',
             actions: waLink ? [
                 { action: 'view', label: '💬 إرسال الكود بالواتساب', url: waLink }
             ] : []
