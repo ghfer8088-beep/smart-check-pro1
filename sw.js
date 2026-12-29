@@ -3,12 +3,11 @@
 // استراتيجية Network-First لضمان وصول المريض لأحدث التحديثات فوراً
 // ==========================================================================
 
-const CACHE_NAME = 'wada3an-alam-v33.75';
+const CACHE_NAME = 'wada3an-alam-v33.76';
 const STATIC_ASSETS = [
     './',
     './index.html',
     './js/attribution-tracker.js',
-    './js/clinic-patients-data.js',
     './css/style.css',
     './manifest.json',
     './assets/logo.png',

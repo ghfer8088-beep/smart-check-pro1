@@ -709,9 +709,54 @@
             URL.revokeObjectURL(url);
         }
 
-        // البدء عند التحميل
+        // البدء عند التحميل بعد التحقق الأمني
         document.addEventListener('DOMContentLoaded', () => {
-            renderCanvas();
+            const ok = sessionStorage.getItem('smart_admin_auth') === 'true'
+                && parseInt(sessionStorage.getItem('smart_admin_auth_exp') || '0', 10) > Date.now();
+            if (ok) {
+                renderCanvas();
+                return;
+            }
+            const overlay = document.createElement('div');
+            overlay.id = 'calibrator-auth-overlay';
+            overlay.style.cssText = 'position:fixed;inset:0;background:#080c14;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;';
+            overlay.innerHTML = `
+                <div style="max-width:400px;width:100%;background:#0f172a;border:2px solid #0284c7;border-radius:16px;padding:28px;text-align:center;color:#f8fafc;">
+                    <div style="font-size:2.5em;margin-bottom:8px;">🔐</div>
+                    <h2 style="margin:0 0 8px 0;font-size:1.25em;">أداة المعايرة محمية</h2>
+                    <p style="color:#94a3b8;font-size:0.88em;margin-bottom:16px;">أدخل كلمة مرور الإدارة للمتابعة</p>
+                    <input type="password" id="cal-pass-input" placeholder="كلمة المرور..." style="width:100%;padding:12px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff;text-align:center;font-size:1.05em;margin-bottom:12px;box-sizing:border-box;">
+                    <div id="cal-pass-err" style="display:none;color:#f87171;font-size:0.85em;margin-bottom:10px;"></div>
+                    <button type="button" id="cal-pass-btn" style="width:100%;padding:12px;background:#0284c7;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">دخول</button>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+            const verifyCal = async () => {
+                const val = document.getElementById('cal-pass-input')?.value || '';
+                const err = document.getElementById('cal-pass-err');
+                const lockUntil = parseInt(localStorage.getItem('smart_admin_lockout_until') || '0', 10);
+                if (lockUntil > Date.now()) {
+                    if (err) { err.textContent = '⛔ تم تعليق الدخول مؤقتاً. حاول لاحقاً.'; err.style.display = 'block'; }
+                    return;
+                }
+                const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('SCP_ADMIN_SALT_2026:' + val));
+                const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+                const expected = localStorage.getItem('smart_admin_pass_hash') || 'd710ca9ea77b27ff84a9c359082d9ff86d7a868d3028b93c4fb27df0554a0b2f';
+                if (hex === expected) {
+                    localStorage.removeItem('smart_admin_fail_count');
+                    sessionStorage.setItem('smart_admin_auth', 'true');
+                    sessionStorage.setItem('smart_admin_auth_exp', String(Date.now() + 4 * 60 * 60 * 1000));
+                    overlay.remove();
+                    renderCanvas();
+                } else {
+                    const fails = parseInt(localStorage.getItem('smart_admin_fail_count') || '0', 10) + 1;
+                    localStorage.setItem('smart_admin_fail_count', String(fails));
+                    if (fails >= 5) localStorage.setItem('smart_admin_lockout_until', String(Date.now() + 5 * 60 * 1000));
+                    if (err) { err.textContent = '❌ كلمة المرور غير صحيحة'; err.style.display = 'block'; }
+                }
+            };
+            document.getElementById('cal-pass-btn').addEventListener('click', verifyCal);
+            document.getElementById('cal-pass-input').addEventListener('keyup', (e) => { if (e.key === 'Enter') verifyCal(); });
         });
     </script>
 </body>

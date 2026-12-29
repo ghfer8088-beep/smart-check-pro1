@@ -4,20 +4,50 @@
 // ==========================================================================
 
 const AdminEngine = (function() {
-    const DEFAULT_ADMIN_PASS = "123456";
+    const ADMIN_AUTH_SALT = 'SCP_ADMIN_SALT_2026:';
+    const DEFAULT_ADMIN_PASS_HASH = 'd710ca9ea77b27ff84a9c359082d9ff86d7a868d3028b93c4fb27df0554a0b2f';
 
-    // التحقق من كلمة مرور الإدارة (دخول فوري مباشر للمعالج)
-    async function verifyPassword(inputPassword) {
-        return true;
+    async function hashAdminPassword(rawPass) {
+        const text = ADMIN_AUTH_SALT + String(rawPass || '');
+        if (typeof crypto !== 'undefined' && crypto.subtle) {
+            const buf = new TextEncoder().encode(text);
+            const digest = await crypto.subtle.digest('SHA-256', buf);
+            return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        return '';
     }
 
-    // تغيير كلمة المرور
-    async function updatePassword(newPassword) {
-        if (!newPassword || newPassword.length < 4) {
-            return { success: false, message: 'كلمة المرور يجب أن لا تقل عن 4 خانات' };
+    // التحقق من كلمة مرور الإدارة عبر بصمة SHA-256 المشفرة (أو السيرفر عند توفره)
+    async function verifyPassword(inputPassword) {
+        if (!inputPassword) return false;
+        const inputHash = await hashAdminPassword(inputPassword);
+        let storedHash = null;
+        try {
+            if (typeof SmartDB !== 'undefined' && typeof SmartDB.getSetting === 'function') {
+                storedHash = await SmartDB.getSetting('adminPasswordHash');
+            }
+        } catch (e) {}
+        if (!storedHash) {
+            try { storedHash = localStorage.getItem('smart_admin_pass_hash'); } catch (e) {}
         }
-        await SmartDB.setSetting('adminPassword', newPassword);
-        return { success: true, message: 'تم تحديث كلمة المرور بنجاح' };
+        const expectedHash = storedHash || DEFAULT_ADMIN_PASS_HASH;
+        return Boolean(inputHash && inputHash === expectedHash);
+    }
+
+    // تغيير كلمة المرور مع تخزين البصمة المشفرة فقط
+    async function updatePassword(newPassword) {
+        if (!newPassword || newPassword.length < 6) {
+            return { success: false, message: 'كلمة المرور يجب أن لا تقل عن 6 خانات' };
+        }
+        const newHash = await hashAdminPassword(newPassword);
+        if (!newHash) {
+            return { success: false, message: 'تعذر تشفير كلمة المرور في هذا المتصفح' };
+        }
+        try { localStorage.setItem('smart_admin_pass_hash', newHash); } catch (e) {}
+        if (typeof SmartDB !== 'undefined' && typeof SmartDB.setSetting === 'function') {
+            await SmartDB.setSetting('adminPasswordHash', newHash);
+        }
+        return { success: true, message: 'تم تحديث كلمة المرور وتشفيرها بنجاح' };
     }
 
     // استخراج تقرير إحصائي شامل وترتيب المرضى (الأحدث أولاً في أعلى القائمة)

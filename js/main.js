@@ -3430,20 +3430,16 @@ function openAdminPanel() {
     }
 }
 
-// تسجيل الدخول للوحة الإدارة
+// تسجيل الدخول للوحة الإدارة عبر التحقق المشفر
 async function adminLogin() {
-    const password = document.getElementById('admin-password').value;
-    
-    // كلمة مرور المدير (يمكن تغييرها)
-    const DEFAULT_ADMIN_PASSWORD = 'Jamal@1968';
-    const savedPassword = localStorage.getItem('adminPassword');
-    const ADMIN_PASSWORD = savedPassword || DEFAULT_ADMIN_PASSWORD;
-    
-    if (password === ADMIN_PASSWORD) {
+    const password = document.getElementById('admin-password')?.value || '';
+    const isOk = (typeof AdminEngine !== 'undefined' && typeof AdminEngine.verifyPassword === 'function')
+        ? await AdminEngine.verifyPassword(password)
+        : false;
+
+    if (isOk) {
         document.getElementById('admin-content').style.display = 'block';
         document.getElementById('admin-password').parentElement.style.display = 'none';
-        
-        // تحميل قائمة المرضى
         await loadAdminPatientList();
     } else {
         showCustomAlert('⚠️ كلمة المرور غير صحيحة. يرجى التحقق والمحاولة مرة أخرى', 'error');

@@ -60,9 +60,9 @@
     /></noscript>
     <!-- End Meta Pixel Code -->
 
-    <script src="js/system-watchdog.js?v=33.75"></script>
-    <script src="js/security-shield.js?v=33.75"></script>
-    <link rel="stylesheet" href="css/style.css?v=33.75">
+    <script src="js/system-watchdog.js?v=33.76"></script>
+    <script src="js/security-shield.js?v=33.76"></script>
+    <link rel="stylesheet" href="css/style.css?v=33.76">
     <style>
         :root {
             --primary-gold: #0284c7;
@@ -531,7 +531,7 @@
                     <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.78em; color: #334155; margin-top: 3px; background: #f0f9ff; border: 1px solid #bae6fd; padding: 2px 10px; border-radius: 20px;">
                         <span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #10b981;"></span>
                         <span>الإصدار المعتمد:</span>
-                        <strong style="color: #0369a1; font-family: monospace, sans-serif; font-size: 1.06em; font-weight: 900;">v33.75</strong>
+                        <strong style="color: #0369a1; font-family: monospace, sans-serif; font-size: 1.06em; font-weight: 900;">v33.76</strong>
                     </div>
                 </div>
             </div>
@@ -550,28 +550,33 @@
                         <span id="health-badge-icon">🛡️</span>
                         <span id="health-badge-text">درع المراقبة</span>
                     </button>
-                    <button type="button" id="btn-broadcast-version-global" onclick="handleUnifiedUpdateAndBroadcast()" class="btn-header" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); border: 1.5px solid #047857; color: #ffffff; font-weight: 900; padding: 9px 14px; font-size: 0.85em; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);" title="تحديث الكاش، ومزامنة السحابة، وبث التحديث العالمي (v33.75) لجميع الأجهزة والهواتف حول العالم بضغطة واحدة">
-                        <span>🚀</span> تحديث وبث الإصدار (v33.75)
+                    <button type="button" id="btn-broadcast-version-global" onclick="handleUnifiedUpdateAndBroadcast()" class="btn-header" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); border: 1.5px solid #047857; color: #ffffff; font-weight: 900; padding: 9px 14px; font-size: 0.85em; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);" title="تحديث الكاش، ومزامنة السحابة، وبث التحديث العالمي (v33.76) لجميع الأجهزة والهواتف حول العالم بضغطة واحدة">
+                        <span>🚀</span> تحديث وبث الإصدار (v33.76)
                     </button>
                     <a href="index.html" class="btn-header admin-btn-front" style="background: #0284c7; color: #ffffff; padding: 9px 14px; font-size: 0.85em; font-weight: 800; text-decoration: none; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1.5px solid #0369a1;" title="فتح واجهة المراجعين">
                         🌐 واجهة المراجعين
                     </a>
+                    <button type="button" onclick="lockAdminSession()" class="btn-header" style="background: #fef2f2; color: #b91c1c; padding: 9px 12px; font-size: 0.85em; font-weight: 800; border-radius: 10px; border: 1.5px solid #fca5a5; cursor: pointer;" title="قفل لوحة التحكم وتسجيل الخروج">
+                        🔒 خروج
+                    </button>
                 </div>
             </div>
         </div>
 
-        <!-- شاشة تسجيل الدخول للإدارة (مخفية تلقائياً لإتاحة الدخول المباشر الفوري دون حواجز) -->
-        <div id="admin-login-box" style="display: none !important; max-width: 440px; margin: 50px auto; background: #ffffff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 35px; text-align: center;">
+        <!-- شاشة تسجيل الدخول المحمية للإدارة (SHA-256 + Rate Limiting) -->
+        <div id="admin-login-box" style="display: block; max-width: 440px; margin: 50px auto; background: #ffffff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 35px; text-align: center; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);">
             <div style="font-size: 3.5em; margin-bottom: 10px;">🔐</div>
-            <h2 style="color: #0f172a; margin-bottom: 15px; font-size: 1.35em;">تسجيل دخول المعالج</h2>
-            <input type="password" id="admin-pass-input" value="123456" onkeyup="if(event.key==='Enter') verifyAdminLogin()" placeholder="كلمة المرور الافتراضية: 123456" style="width: 100%; background: #f8fafc; border: 1.5px solid #cbd5e1; padding: 14px; border-radius: 8px; color: #0f172a; text-align: center; font-size: 1.15em; margin-bottom: 18px;">
-            <button type="button" onclick="verifyAdminLogin()" style="width: 100%; background: #0284c7; color: #ffffff; border: none; padding: 14px; border-radius: 8px; font-weight: bold; font-size: 1.1em; cursor: pointer;">
-                دخول فوري إلى لوحة التحكم (123456)
+            <h2 style="color: #0f172a; margin-bottom: 8px; font-size: 1.35em;">تسجيل دخول المعالج</h2>
+            <p style="color: #475569; font-size: 0.88em; margin-bottom: 18px;">بوابة محمية — يرجى إدخال كلمة مرور الإدارة للمتابعة</p>
+            <input type="password" id="admin-pass-input" autocomplete="current-password" onkeyup="if(event.key==='Enter') verifyAdminLogin()" placeholder="أدخل كلمة مرور الإدارة..." style="width: 100%; background: #f8fafc; border: 1.5px solid #cbd5e1; padding: 14px; border-radius: 8px; color: #0f172a; text-align: center; font-size: 1.15em; margin-bottom: 14px; box-sizing: border-box;">
+            <div id="admin-login-error" style="display: none; background: #fef2f2; border: 1px solid #fca5a5; color: #b91c1c; padding: 10px 12px; border-radius: 8px; font-size: 0.86em; font-weight: 700; margin-bottom: 14px;"></div>
+            <button type="button" onclick="verifyAdminLogin()" style="width: 100%; background: #0284c7; color: #ffffff; border: none; padding: 14px; border-radius: 8px; font-weight: bold; font-size: 1.05em; cursor: pointer;">
+                🔓 تحقق ودخول إلى لوحة التحكم
             </button>
         </div>
 
-        <!-- محتوى الإدارة الكامل مفتوح ومتاح فورياً بدون قيود أو قفل -->
-        <div id="admin-main-content" style="display: block !important;">
+        <!-- محتوى الإدارة الكامل (مغلق حتى إتمام التحقق الأمني) -->
+        <div id="admin-main-content" style="display: none;">
 
             <!-- شريط الطوارئ الخطر الفوري (Emergency Danger Bar) -->
             <div id="admin-emergency-danger-banner" style="display: none; background: linear-gradient(135deg, #dc2626, #b91c1c); border: 2px solid #991b1b; border-radius: 14px; padding: 16px 22px; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(220, 38, 38, 0.35); color: #ffffff;">
@@ -2754,17 +2759,17 @@
     </div>
 
     <!-- اسكربتات إدارة قاعدة البيانات والمزامنة السحابية والذكاء الاصطناعي واستوديو الصور -->
-    <script src="js/clinic-patients-data.js?v=33.75"></script>
-    <script src="js/mqtt.min.js?v=33.75"></script>
-    <script src="js/cloud-sync.js?v=33.75"></script>
-    <script src="js/geo-tracker.js?v=33.75"></script>
-    <script src="js/database.js?v=33.75"></script>
-    <script src="js/exercise-image-studio.js?v=33.75"></script>
-    <script src="js/admin-engine.js?v=33.75"></script>
-    <script src="js/ai-config.js?v=33.75"></script>
-    <script src="js/ai-engine.js?v=33.75"></script>
-    <script src="js/whatsapp-dispatcher.js?v=33.75"></script>
-    <script src="js/mobile-alerts.js?v=33.75"></script>
+    <script src="js/clinic-patients-data.js?v=33.76"></script>
+    <script src="js/mqtt.min.js?v=33.76"></script>
+    <script src="js/cloud-sync.js?v=33.76"></script>
+    <script src="js/geo-tracker.js?v=33.76"></script>
+    <script src="js/database.js?v=33.76"></script>
+    <script src="js/exercise-image-studio.js?v=33.76"></script>
+    <script src="js/admin-engine.js?v=33.76"></script>
+    <script src="js/ai-config.js?v=33.76"></script>
+    <script src="js/ai-engine.js?v=33.76"></script>
+    <script src="js/whatsapp-dispatcher.js?v=33.76"></script>
+    <script src="js/mobile-alerts.js?v=33.76"></script>
 
     <script>
         // محرك صيانة وتطهير التخزين التلقائي لمنع تجاوز السعة (QuotaExceededError)
@@ -2831,12 +2836,41 @@
         }
         bootstrapClinicStaticPatients();
 
+        function isAdminSessionValid() {
+            try {
+                const ok = sessionStorage.getItem('smart_admin_auth') === 'true';
+                const exp = parseInt(sessionStorage.getItem('smart_admin_auth_exp') || '0', 10);
+                return ok && exp > Date.now();
+            } catch (e) { return false; }
+        }
+
+        function lockAdminSession() {
+            try {
+                sessionStorage.removeItem('smart_admin_auth');
+                sessionStorage.removeItem('smart_admin_auth_exp');
+                localStorage.removeItem('smart_admin_auth');
+            } catch (e) {}
+            const lb = document.getElementById('admin-login-box');
+            const mc = document.getElementById('admin-main-content');
+            const inp = document.getElementById('admin-pass-input');
+            if (mc) mc.style.display = 'none';
+            if (lb) lb.style.display = 'block';
+            if (inp) { inp.value = ''; inp.focus(); }
+        }
+        window.lockAdminSession = lockAdminSession;
+
         async function initAdminPage() {
             setDesktopViewMode('cards');
 
-            // 1. ضمان فتح محتوى الإدارة فوراً وبشكل مباشر
             const lb = document.getElementById('admin-login-box');
             const mc = document.getElementById('admin-main-content');
+
+            if (!isAdminSessionValid()) {
+                if (mc) mc.style.display = 'none';
+                if (lb) lb.style.display = 'block';
+                return;
+            }
+
             if (lb) lb.style.display = 'none';
             if (mc) mc.style.display = 'block';
 
@@ -3686,13 +3720,58 @@
         }
 
         async function verifyAdminLogin() {
+            const errEl = document.getElementById('admin-login-error');
+            const showLoginErr = (msg) => {
+                if (errEl) {
+                    errEl.textContent = msg;
+                    errEl.style.display = 'block';
+                } else {
+                    alert(msg);
+                }
+            };
+            if (errEl) errEl.style.display = 'none';
+
             try {
+                const lockUntil = parseInt(localStorage.getItem('smart_admin_lockout_until') || '0', 10);
+                if (lockUntil > Date.now()) {
+                    const mins = Math.ceil((lockUntil - Date.now()) / 60000);
+                    showLoginErr(`⛔ تم تعليق الدخول مؤقتاً بسبب محاولات خاطئة متكررة. حاول بعد ${mins} دقيقة.`);
+                    return;
+                }
+
+                const passVal = document.getElementById('admin-pass-input')?.value || '';
+                if (!passVal) {
+                    showLoginErr('⚠️ يرجى إدخال كلمة مرور الإدارة.');
+                    return;
+                }
+
+                let isVerified = false;
+                if (typeof AdminEngine !== 'undefined' && typeof AdminEngine.verifyPassword === 'function') {
+                    isVerified = await AdminEngine.verifyPassword(passVal);
+                }
+
+                if (!isVerified) {
+                    const fails = parseInt(localStorage.getItem('smart_admin_fail_count') || '0', 10) + 1;
+                    localStorage.setItem('smart_admin_fail_count', String(fails));
+                    if (fails >= 5) {
+                        localStorage.setItem('smart_admin_lockout_until', String(Date.now() + 5 * 60 * 1000));
+                        localStorage.setItem('smart_admin_fail_count', '0');
+                        showLoginErr('⛔ تم حظر الدخول لمدة 5 دقائق بعد 5 محاولات خاطئة.');
+                    } else {
+                        showLoginErr(`❌ كلمة المرور غير صحيحة (محاولة ${fails} من 5).`);
+                    }
+                    return;
+                }
+
+                localStorage.removeItem('smart_admin_fail_count');
+                localStorage.removeItem('smart_admin_lockout_until');
+
                 if (window.SmartWatchdog && typeof SmartWatchdog.stopDangerAlarmSound === 'function') {
                     SmartWatchdog.stopDangerAlarmSound();
                 }
                 try {
                     sessionStorage.setItem('smart_admin_auth', 'true');
-                    localStorage.setItem('smart_admin_auth', 'true');
+                    sessionStorage.setItem('smart_admin_auth_exp', String(Date.now() + 4 * 60 * 60 * 1000));
                 } catch(e) {}
 
                 const loginBox = document.getElementById('admin-login-box');
@@ -3716,7 +3795,6 @@
                     console.error('Error in loadNotificationsData:', e);
                 }
 
-                // تفعيل المزامنة السحابية الحية لاستقبال المرضى فور تسجيلهم على أي هاتف في العالم
                 if (typeof SmartCloudSync !== 'undefined' && typeof SmartCloudSync.subscribe === 'function') {
                     SmartCloudSync.subscribe(async (newPt) => {
                         console.log('⚡ وصل مريض سحابي جديد للتو:', newPt);
@@ -3727,10 +3805,7 @@
                 }
             } catch (err) {
                 console.error('Login error:', err);
-                const loginBox = document.getElementById('admin-login-box');
-                const mainContent = document.getElementById('admin-main-content');
-                if (loginBox) loginBox.style.display = 'none';
-                if (mainContent) mainContent.style.display = 'block';
+                showLoginErr('⚠️ تعذر التحقق من كلمة المرور.');
             }
         }
 
@@ -9427,13 +9502,13 @@ function copyAdminCode(code) {
 
         // 🚀 تحديث الكاش ومزامنة السحابة وبث التحديث العالمي بضغطة واحدة
         async function handleUnifiedUpdateAndBroadcast() {
-            if (confirm('🚀 تحديث وبث الإصدار (v33.75):\n\nهل تود تحديث الكاش المحلي، ومزامنة السجلات، وبث التحديث الجديد لكافة هواتف وأجهزة المراجعين المتصلة فوراً؟')) {
+            if (confirm('🚀 تحديث وبث الإصدار (v33.76):\n\nهل تود تحديث الكاش المحلي، ومزامنة السجلات، وبث التحديث الجديد لكافة هواتف وأجهزة المراجعين المتصلة فوراً؟')) {
                 // 1. بث التحديث السحابي الشامل
                 try {
                     if (window.SmartCloudSync && typeof SmartCloudSync.broadcastAppVersionUpdate === 'function') {
                         SmartCloudSync.broadcastAppVersionUpdate({
-                            version: 'v33.75',
-                            title: 'تحديث المنظومة (v33.75)',
+                            version: 'v33.76',
+                            title: 'تحديث المنظومة (v33.76)',
                             timestamp: Date.now()
                         });
                     }
@@ -9456,17 +9531,17 @@ function copyAdminCode(code) {
         }
         window.handleUnifiedUpdateAndBroadcast = handleUnifiedUpdateAndBroadcast;
 
-        // بث رسالة التحديث الجديد الشامل (v33.75) لجميع الأجهزة والهواتف المتصلة بالعالم فوراً
+        // بث رسالة التحديث الجديد الشامل (v33.76) لجميع الأجهزة والهواتف المتصلة بالعالم فوراً
         function handleBroadcastGlobalVersion() {
-            if (confirm('هل تود بث رسالة التحديث الجديد (الإصدار v33.75) الآن لجميع الهواتف والأجهزة المتصلة حول العالم؟\n\nسيصل إشعار التحديث وتحديث الكاش بالعد التنازلي التلقائي لكافة المراجعين.')) {
+            if (confirm('هل تود بث رسالة التحديث الجديد (الإصدار v33.76) الآن لجميع الهواتف والأجهزة المتصلة حول العالم؟\n\nسيصل إشعار التحديث وتحديث الكاش بالعد التنازلي التلقائي لكافة المراجعين.')) {
                 if (window.SmartCloudSync && typeof SmartCloudSync.broadcastAppVersionUpdate === 'function') {
                     SmartCloudSync.broadcastAppVersionUpdate({
-                        version: 'v33.75',
-                        title: 'تحديث المنظومة (v33.75)',
+                        version: 'v33.76',
+                        title: 'تحديث المنظومة (v33.76)',
                         timestamp: Date.now()
                     });
                 }
-                alert('🚀 تم بنجاح بث إشعار التحديث العالمي (v33.75) عبر شبكة البث اللحظي MQTT و NTFY لكافة الأجهزة!');
+                alert('🚀 تم بنجاح بث إشعار التحديث العالمي (v33.76) عبر شبكة البث اللحظي MQTT و NTFY لكافة الأجهزة!');
             }
         }
         window.handleBroadcastGlobalVersion = handleBroadcastGlobalVersion;
@@ -9935,7 +10010,7 @@ function copyAdminCode(code) {
 
 <script>
 // ==========================================================================
-// 🎨 محرك الأيقونات الطبية الحديثة SVG وضبط التباين التلقائي في لوحة القيادة السريرية (v33.75)
+// 🎨 محرك الأيقونات الطبية الحديثة SVG وضبط التباين التلقائي في لوحة القيادة السريرية (v33.76)
 // ==========================================================================
 (function initAdminMedicalSvgIconAndContrastEngine() {
     const P = {
@@ -10109,7 +10184,7 @@ function copyAdminCode(code) {
 <script>
 // ===== تحديث تلقائي للوحة الإدارة: تقارن إصدارها بإصدار الأداة المنشور (sw.js) وتحدّث نفسها =====
 (function () {
-    const ADMIN_VER = 'v33.75';
+    const ADMIN_VER = 'v33.76';
     window.ADMIN_VER = ADMIN_VER;
     let busy = false;
     async function check(force) {

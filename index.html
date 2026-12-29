@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <script>
     (function () {
-        const CURRENT_VERSION = 'v33.75';
+        const CURRENT_VERSION = 'v33.76';
         try {
             const savedVer = localStorage.getItem('scp_app_runtime_version');
             if (savedVer && savedVer !== CURRENT_VERSION) {
@@ -73,12 +73,12 @@
     <!-- End Meta Pixel Code -->
 
     <!-- منظومة الأمان السيبراني وحماية الملكية الفكرية وقفل النطاق -->
-    <script src="js/security-shield.js?v=33.75"></script>
-    <script src="js/system-watchdog.js?v=33.75"></script>
-    <script src="js/attribution-tracker.js?v=33.75"></script>
+    <script src="js/security-shield.js?v=33.76"></script>
+    <script src="js/system-watchdog.js?v=33.76"></script>
+    <script src="js/attribution-tracker.js?v=33.76"></script>
 
     <!-- وسوم تطبيق الويب التقدمي PWA والأيقونات الرسمية -->
-    <link rel="manifest" href="manifest.json?v=33.75">
+    <link rel="manifest" href="manifest.json?v=33.76">
     <link rel="icon" type="image/png" href="assets/logo.png">
     <link rel="shortcut icon" href="assets/logo.png">
     <link rel="apple-touch-icon" href="assets/logo.png">
@@ -90,7 +90,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="وداعاً للألم">
-    <link rel="stylesheet" href="css/style.css?v=33.75">
+    <link rel="stylesheet" href="css/style.css?v=33.76">
     <script>
         // التحقق من وصول أحدث إصدار وبث التحديث عالمياً لجميع الأجهزة
         (function() {
@@ -198,7 +198,7 @@
 
     <!-- الهيدر الرئيسي مع شعار وداعاً للألم وأزرار التواصل -->
     <header class="app-header">
-        <div class="brand-wrapper" onclick="handleSecretBackdoorClick()" style="cursor: pointer;" title="Smart Check Pro 2.0">
+        <div class="brand-wrapper" title="Smart Check Pro 2.0">
             <img src="assets/logo.png" alt="شعار وداعاً للألم" class="clinic-logo-img">
             <div>
                 <h1 class="brand-title" style="margin: 0; padding: 0;">Smart Check Pro <span style="color: var(--primary-gold); font-size: 0.8em;">2.0</span><span class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;"> - منظومة الفحص الذكي وتفريغ الضغط الغضروفي والكايروبراكتيك</span></h1>
@@ -206,7 +206,7 @@
                 <div class="brand-version-badge" onclick="event.stopPropagation(); if(typeof forceAppUpdateAndClearCache==='function') forceAppUpdateAndClearCache();" title="انقر لتحديث وتنشيط التطبيق فوراً" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72em; color: #475569; margin-top: 1px; cursor: pointer; user-select: none;">
                     <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #10b981; box-shadow: 0 0 6px #10b981;"></span>
                     <span>الإصدار:</span>
-                    <strong id="app-current-version-text" style="color: var(--primary-gold); font-family: monospace, sans-serif; font-size: 1.08em; letter-spacing: 0.5px; font-weight: 800;">v33.75</strong>
+                    <strong id="app-current-version-text" style="color: var(--primary-gold); font-family: monospace, sans-serif; font-size: 1.08em; letter-spacing: 0.5px; font-weight: 800;">v33.76</strong>
                 </div>
             </div>
         </div>
@@ -1109,65 +1109,6 @@
         </div>
     </div>
 
-    <!-- ================= الباب الخلفي السري للإدارة والمعايرة (Hidden Admin Backdoor Modal) ================= -->
-    <div id="secret-admin-backdoor-modal" class="app-modal" style="display: none;">
-        <div class="modal-inner" style="max-width: 520px; text-align: center; border: 2px solid var(--primary-gold); background: #ffffff; border-radius: 16px; padding: 25px 28px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);">
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #bae6fd; padding-bottom: 12px; margin-bottom: 18px;">
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <span style="font-size: 1.5em;"><svg class="med-svg-icon" viewBox="0 0 24 24" width="1.18em" height="1.18em" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-                    <h3 style="color: var(--primary-gold); margin: 0; font-size: 1.25em;">بوابة التحكم والإدارة السرية</h3>
-                </div>
-                <button type="button" onclick="closeSecretBackdoorModal()" style="background: none; border: none; color: #475569; font-size: 1.5em; cursor: pointer;">&times;</button>
-            </div>
-
-            <!-- مرحلة طلب رمز المرور السري -->
-            <div id="backdoor-auth-stage">
-                <p style="color: #1e293b; font-size: 0.9em; margin-bottom: 16px;">يرجى إدخال رمز المرور السري للمعالج للوصول إلى لوحة التحكم:</p>
-                <div style="margin-bottom: 18px;">
-                    <input type="password" id="backdoor-pin-input" placeholder="••••" maxlength="10" onkeyup="if(event.key==='Enter') verifyBackdoorPIN()" style="width: 180px; text-align: center; font-size: 1.5em; letter-spacing: 6px; background: #f8fafc; border: 1.5px solid var(--primary-gold); padding: 10px; border-radius: 8px; color: #0369a1; outline: none;">
-                </div>
-                <button type="button" onclick="verifyBackdoorPIN()" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border: none; padding: 12px 30px; border-radius: 8px; font-weight: bold; font-size: 1em; cursor: pointer; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.14);">
-                    <svg class="med-svg-icon" viewBox="0 0 24 24" width="1.18em" height="1.18em" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg> تأكيد ودخول
-                </button>
-            </div>
-
-            <!-- مرحلة خيارات الإدارة بعد التحقق -->
-            <div id="backdoor-menu-stage" style="display: none; text-align: right;">
-                <div style="background: #f0fdf4; border: 1px solid #10b981; border-radius: 8px; padding: 10px 14px; margin-bottom: 18px; color: #047857; font-size: 0.88em; text-align: center;">
-                    <svg class="med-svg-icon" viewBox="0 0 24 24" width="1.18em" height="1.18em" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> مرحباً بك دكتور! تم فتح صلاحيات الإدارة بنجاح.
-                </div>
-
-                <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
-                    <a href="admin.html" target="_blank" rel="nofollow noopener noreferrer" style="background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%); border: 1.5px solid var(--primary-gold); color: #0369a1; text-decoration: none; padding: 14px 18px; border-radius: 10px; font-weight: bold; font-size: 0.98em; display: flex; align-items: center; justify-content: space-between; transition: transform 0.2s;">
-                        <span><svg class="med-svg-icon" viewBox="0 0 24 24" width="1.18em" height="1.18em" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg> فتح لوحة إدارة المرضى والجلسات (Admin Panel)</span>
-                        <span><svg class="med-svg-icon" viewBox="0 0 24 24" width="1.18em" height="1.18em" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span>
-                    </a>
-
-                    <a href="calibrator.html" target="_blank" rel="nofollow noopener noreferrer" style="background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%); border: 1.5px solid #38bdf8; color: #0284c7; text-decoration: none; padding: 14px 18px; border-radius: 10px; font-weight: bold; font-size: 0.98em; display: flex; align-items: center; justify-content: space-between; transition: transform 0.2s;">
-                        <span><svg class="med-svg-icon" viewBox="0 0 24 24" width="1.18em" height="1.18em" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> فتح أداة معايرة وتحريك نقاط الألم (Calibrator)</span>
-                        <span><svg class="med-svg-icon" viewBox="0 0 24 24" width="1.18em" height="1.18em" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span>
-                    </a>
-
-                    <button type="button" onclick="closeSecretBackdoorModal(); openAiKeySettingsModal();" style="background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); border: 1.5px solid #10b981; color: #047857; padding: 14px 18px; border-radius: 10px; font-weight: bold; font-size: 0.98em; cursor: pointer; text-align: right; display: flex; align-items: center; justify-content: space-between;">
-                        <span>🤖 إعداد وربط مفتاح الذكاء الاصطناعي (Gemini Key)</span>
-                        <span><svg class="med-svg-icon" viewBox="0 0 24 24" width="1.18em" height="1.18em" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span>
-                    </button>
-
-                    <button type="button" onclick="forceAppUpdateAndClearCache()" style="background: #ffffff; border: 1px solid #10b981; color: #10b981; padding: 12px 18px; border-radius: 10px; font-weight: bold; font-size: 0.95em; cursor: pointer; text-align: right; display: flex; align-items: center; justify-content: space-between;">
-                        <span><svg class="med-svg-icon" viewBox="0 0 24 24" width="1.18em" height="1.18em" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> تفريغ الكاش وإعادة تشغيل التطبيق بالكامل</span>
-                        <span><svg class="med-svg-icon" viewBox="0 0 24 24" width="1.18em" height="1.18em" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></span>
-                    </button>
-                </div>
-
-                <div style="text-align: center;">
-                    <button type="button" onclick="lockSecretBackdoor()" style="background: none; border: 1px solid #ef4444; color: #dc2626; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 0.88em;">
-                        <svg class="med-svg-icon" viewBox="0 0 24 24" width="1.18em" height="1.18em" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> قفل الباب السري والخروج
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- ================= نافذة تثبيت ومشاركة التطبيق على الموبايل والكمبيوتر ================= -->
     <div id="app-install-share-modal" class="app-modal" style="display: none;">
         <div class="modal-inner" style="max-width: 680px; background: #ffffff; border: 2px solid var(--primary-gold); border-radius: 18px; padding: 26px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);">
@@ -1611,7 +1552,7 @@
     <!-- 🌟 النوافذ المنبثقة الاحترافية لباقات الاشتراك وتأكيد الدفع (Two-Step Subscription Modals) -->
     <!-- ========================================================================= -->
 
-    <!-- نافذة 1: اختيار الباقة العلاجية الفاخرة والمكبرة (Subscription Tiers Modal v33.75) -->
+    <!-- نافذة 1: اختيار الباقة العلاجية الفاخرة والمكبرة (Subscription Tiers Modal v33.76) -->
     <div id="subscription-tiers-modal" class="app-modal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(12px); z-index: 999999; align-items: center; justify-content: center; padding: 18px; overflow-y: auto;">
         <div class="modal-inner" style="background: #ffffff; border: 3px solid #0284c7; border-radius: 28px; max-width: 1240px; width: 96%; padding: 34px 30px; box-shadow: 0 24px 60px rgba(2, 132, 199, 0.22); box-sizing: border-box; text-align: right; position: relative; overflow: hidden;">
             
@@ -2088,10 +2029,10 @@
             const userPhone = (document.getElementById('support-user-phone')?.value || '').trim() || 'غير محدد';
             const userNote = (document.getElementById('support-user-note')?.value || '').trim();
             let currentStep = 'غير محدد';
-            let appVer = 'v33.75';
+            let appVer = 'v33.76';
             try {
                 currentStep = localStorage.getItem('smart_current_step') || '1';
-                appVer = document.getElementById('app-current-version-text')?.textContent?.trim() || localStorage.getItem('scp_app_runtime_version') || 'v33.75';
+                appVer = document.getElementById('app-current-version-text')?.textContent?.trim() || localStorage.getItem('scp_app_runtime_version') || 'v33.76';
             } catch (e) {}
 
             const msg =
@@ -2178,89 +2119,6 @@
             }
         }
 
-        // آلية النقر المتعدد السري على الشعار لفتح الباب الخلفي
-        let secretClickCount = 0;
-        let secretClickTimer = null;
-
-        function handleSecretBackdoorClick() {
-            secretClickCount++;
-            clearTimeout(secretClickTimer);
-            secretClickTimer = setTimeout(() => {
-                secretClickCount = 0;
-            }, 1600);
-
-            if (secretClickCount >= 4) {
-                secretClickCount = 0;
-                openSecretBackdoorModal();
-            }
-        }
-
-        // اختصار لوحة المفاتيح السري (Ctrl + Shift + A أو Alt + A)
-        window.addEventListener('keydown', (e) => {
-            if ((e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) || 
-                (e.altKey && (e.key === 'A' || e.key === 'a'))) {
-                e.preventDefault();
-                openSecretBackdoorModal();
-            }
-        });
-
-        function openSecretBackdoorModal() {
-            const modal = document.getElementById('secret-admin-backdoor-modal');
-            if (modal) {
-                // إذا كان مسجل دخول مسبقاً في نفس الجلسة
-                if (sessionStorage.getItem('secret_admin_authed') === 'true') {
-                    document.getElementById('backdoor-auth-stage').style.display = 'none';
-                    document.getElementById('backdoor-menu-stage').style.display = 'block';
-                } else {
-                    document.getElementById('backdoor-auth-stage').style.display = 'block';
-                    document.getElementById('backdoor-menu-stage').style.display = 'none';
-                    const pinInput = document.getElementById('backdoor-pin-input');
-                    if (pinInput) {
-                        pinInput.value = '';
-                        setTimeout(() => pinInput.focus(), 200);
-                    }
-                }
-                modal.style.display = 'flex';
-            }
-        }
-
-        function closeSecretBackdoorModal() {
-            const modal = document.getElementById('secret-admin-backdoor-modal');
-            if (modal) modal.style.display = 'none';
-        }
-
-        function verifyBackdoorPIN() {
-            const pin = document.getElementById('backdoor-pin-input')?.value.trim();
-            // الرمز الافتراضي السري: 3030 (أو 1234 أو admin)
-            if (pin === '3030' || pin === '1234' || pin === 'admin') {
-                sessionStorage.setItem('secret_admin_authed', 'true');
-                document.getElementById('backdoor-auth-stage').style.display = 'none';
-                document.getElementById('backdoor-menu-stage').style.display = 'block';
-                if (typeof showToast === 'function') {
-                    showToast('🔓 تم فتح الصلاحيات الإدارية بنجاح!', 'success');
-                }
-            } else {
-                if (typeof showToast === 'function') {
-                    showToast('❌ رمز المرور غير صحيح!', 'error');
-                } else {
-                    alert('❌ رمز المرور غير صحيح!');
-                }
-                const pinInput = document.getElementById('backdoor-pin-input');
-                if (pinInput) {
-                    pinInput.value = '';
-                    pinInput.focus();
-                }
-            }
-        }
-
-        function lockSecretBackdoor() {
-            sessionStorage.removeItem('secret_admin_authed');
-            closeSecretBackdoorModal();
-            if (typeof showToast === 'function') {
-                showToast('🔒 تم قفل الباب السري بنجاح', 'info');
-            }
-        }
-
         function openPatientLoginModal() {
             document.getElementById('patient-login-modal').style.display = 'flex';
         }
@@ -2338,23 +2196,23 @@
     </script>
 
     <!-- تحميل البرمجيات المعيارية بالترتيب الصحيح مع معيار Versioning لتجاوز الكاش -->
-    <script src="js/mqtt.min.js?v=33.75"></script>
-    <script src="js/cloud-sync.js?v=33.75"></script>
-    <script src="js/geo-tracker.js?v=33.75"></script>
-    <script src="js/database.js?v=33.75"></script>
-    <script src="js/exercise-image-studio.js?v=33.75"></script>
-    <script src="js/exercises-db.js?v=33.75"></script>
-    <script src="js/diagnostic-engine.js?v=33.75"></script>
-    <script src="js/audio-pacer.js?v=33.75"></script>
-    <script src="js/patient-flow.js?v=33.75"></script>
-    <script src="js/admin-engine.js?v=33.75"></script>
-    <script src="js/ai-config.js?v=33.75"></script>
-    <script src="js/ai-engine.js?v=33.75"></script>
-    <script src="js/app.js?v=33.75"></script>
-    <script src="js/text-editor.js?v=33.75"></script>
-    <script src="js/smart-guidance.js?v=33.75"></script>
-    <script src="js/whatsapp-dispatcher.js?v=33.75"></script>
-    <script src="js/mobile-alerts.js?v=33.75"></script>
+    <script src="js/mqtt.min.js?v=33.76"></script>
+    <script src="js/cloud-sync.js?v=33.76"></script>
+    <script src="js/geo-tracker.js?v=33.76"></script>
+    <script src="js/database.js?v=33.76"></script>
+    <script src="js/exercise-image-studio.js?v=33.76"></script>
+    <script src="js/exercises-db.js?v=33.76"></script>
+    <script src="js/diagnostic-engine.js?v=33.76"></script>
+    <script src="js/audio-pacer.js?v=33.76"></script>
+    <script src="js/patient-flow.js?v=33.76"></script>
+    <script src="js/admin-engine.js?v=33.76"></script>
+    <script src="js/ai-config.js?v=33.76"></script>
+    <script src="js/ai-engine.js?v=33.76"></script>
+    <script src="js/app.js?v=33.76"></script>
+    <script src="js/text-editor.js?v=33.76"></script>
+    <script src="js/smart-guidance.js?v=33.76"></script>
+    <script src="js/whatsapp-dispatcher.js?v=33.76"></script>
+    <script src="js/mobile-alerts.js?v=33.76"></script>
 
     <script>
         // مؤشر المراجعين المتواجدين أونلاين الآن (متزامن بدقة مع السحابة ولوحة الإدارة)
