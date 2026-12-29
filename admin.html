@@ -60,9 +60,9 @@
     /></noscript>
     <!-- End Meta Pixel Code -->
 
-    <script src="js/system-watchdog.js?v=33.80"></script>
-    <script src="js/security-shield.js?v=33.80"></script>
-    <link rel="stylesheet" href="css/style.css?v=33.80">
+    <script src="js/system-watchdog.js?v=33.81"></script>
+    <script src="js/security-shield.js?v=33.81"></script>
+    <link rel="stylesheet" href="css/style.css?v=33.81">
     <style>
         :root {
             --primary-gold: #0284c7;
@@ -531,7 +531,7 @@
                     <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.78em; color: #334155; margin-top: 3px; background: #f0f9ff; border: 1px solid #bae6fd; padding: 2px 10px; border-radius: 20px;">
                         <span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #10b981;"></span>
                         <span>الإصدار المعتمد:</span>
-                        <strong style="color: #0369a1; font-family: monospace, sans-serif; font-size: 1.06em; font-weight: 900;">v33.80</strong>
+                        <strong style="color: #0369a1; font-family: monospace, sans-serif; font-size: 1.06em; font-weight: 900;">v33.81</strong>
                     </div>
                 </div>
             </div>
@@ -550,8 +550,8 @@
                         <span id="health-badge-icon">🛡️</span>
                         <span id="health-badge-text">درع المراقبة</span>
                     </button>
-                    <button type="button" id="btn-broadcast-version-global" onclick="handleUnifiedUpdateAndBroadcast()" class="btn-header" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); border: 1.5px solid #047857; color: #ffffff; font-weight: 900; padding: 9px 14px; font-size: 0.85em; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);" title="تحديث الكاش، ومزامنة السحابة، وبث التحديث العالمي (v33.80) لجميع الأجهزة والهواتف حول العالم بضغطة واحدة">
-                        <span>🚀</span> تحديث وبث الإصدار (v33.80)
+                    <button type="button" id="btn-broadcast-version-global" onclick="handleUnifiedUpdateAndBroadcast()" class="btn-header" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); border: 1.5px solid #047857; color: #ffffff; font-weight: 900; padding: 9px 14px; font-size: 0.85em; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);" title="تحديث الكاش، ومزامنة السحابة، وبث التحديث العالمي (v33.81) لجميع الأجهزة والهواتف حول العالم بضغطة واحدة">
+                        <span>🚀</span> تحديث وبث الإصدار (v33.81)
                     </button>
                     <a href="index.html" class="btn-header admin-btn-front" style="background: #0284c7; color: #ffffff; padding: 9px 14px; font-size: 0.85em; font-weight: 800; text-decoration: none; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1.5px solid #0369a1;" title="فتح واجهة المراجعين">
                         🌐 واجهة المراجعين
@@ -1042,18 +1042,12 @@
                         <div class="admin-hub-card" style="border-color: #cbd5e1;">
                             <div>
                                 <div style="font-size: 1.8em; margin-bottom: 8px;">🔐</div>
-                                <h4 style="margin: 0 0 6px 0; color: #0f172a; font-size: 1.1em; font-weight: 900;">تغيير كلمة مرور لوحة التحكم</h4>
-                                <p style="margin: 0 0 10px 0; color: #475569; font-size: 0.86em; line-height: 1.55;">حدّث كلمة المرور السرية للوحة التحكم وأداة المعايرة (تُحفظ مشفرة ببصمة SHA-256).</p>
-                                <div style="display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px;">
-                                    <input type="password" id="cfg-admin-cur-pass" placeholder="كلمة المرور الحالية" style="width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.88em; box-sizing: border-box;">
-                                    <input type="password" id="cfg-admin-new-pass" placeholder="كلمة المرور الجديدة (6 أحرف على الأقل)" style="width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.88em; box-sizing: border-box;">
-                                    <input type="password" id="cfg-admin-confirm-pass" placeholder="تأكيد كلمة المرور الجديدة" style="width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.88em; box-sizing: border-box;">
+                                <h4 style="margin: 0 0 6px 0; color: #0f172a; font-size: 1.1em; font-weight: 900;">حماية كلمة مرور لوحة التحكم (PBKDF2)</h4>
+                                <p style="margin: 0 0 10px 0; color: #475569; font-size: 0.86em; line-height: 1.6;">تتم المصادقة بالكامل على الخادم عبر خوارزمية <strong>PBKDF2-SHA512</strong> وكوكيز <code>HttpOnly</code> ولا يتم تخزين أي تجزئة أو كلمة مرور في المتصفح.</p>
+                                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; font-size: 0.82em; color: #334155; line-height: 1.6;">
+                                    لتغيير كلمة المرور بأمان: حدّث متغير البيئة <code>ADMIN_PASSWORD_PBKDF2</code> في إعدادات Vercel.
                                 </div>
-                                <div id="cfg-admin-pass-msg" style="display: none; font-size: 0.82em; font-weight: 700; padding: 7px 10px; border-radius: 7px; margin-bottom: 8px;"></div>
                             </div>
-                            <button type="button" onclick="handleChangeAdminPassword()" style="width: 100%; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; border: none; padding: 11px; border-radius: 10px; font-weight: 900; font-size: 0.92em; cursor: pointer;">
-                                💾 حفظ كلمة المرور الجديدة
-                            </button>
                         </div>
                     </div>
                 </div>
@@ -2777,16 +2771,16 @@
 
     <!-- اسكربتات إدارة قاعدة البيانات والمزامنة السحابية والذكاء الاصطناعي واستوديو الصور -->
     <!-- بيانات المراجعين محمية في التخزين المحلي والسحابة الخاصة (تمت إزالة الملف الثابت المكشوف) -->
-    <script src="js/mqtt.min.js?v=33.80"></script>
-    <script src="js/cloud-sync.js?v=33.80"></script>
-    <script src="js/geo-tracker.js?v=33.80"></script>
-    <script src="js/database.js?v=33.80"></script>
-    <script src="js/exercise-image-studio.js?v=33.80"></script>
-    <script src="js/admin-engine.js?v=33.80"></script>
-    <script src="js/ai-config.js?v=33.80"></script>
-    <script src="js/ai-engine.js?v=33.80"></script>
-    <script src="js/whatsapp-dispatcher.js?v=33.80"></script>
-    <script src="js/mobile-alerts.js?v=33.80"></script>
+    <script src="js/mqtt.min.js?v=33.81"></script>
+    <script src="js/cloud-sync.js?v=33.81"></script>
+    <script src="js/geo-tracker.js?v=33.81"></script>
+    <script src="js/database.js?v=33.81"></script>
+    <script src="js/exercise-image-studio.js?v=33.81"></script>
+    <script src="js/admin-engine.js?v=33.81"></script>
+    <script src="js/ai-config.js?v=33.81"></script>
+    <script src="js/ai-engine.js?v=33.81"></script>
+    <script src="js/whatsapp-dispatcher.js?v=33.81"></script>
+    <script src="js/mobile-alerts.js?v=33.81"></script>
 
     <script>
         // محرك صيانة وتطهير التخزين التلقائي لمنع تجاوز السعة (QuotaExceededError)
@@ -2853,20 +2847,20 @@
         }
         bootstrapClinicStaticPatients();
 
-        function isAdminSessionValid() {
-            try {
-                const ok = sessionStorage.getItem('smart_admin_auth') === 'true';
-                const exp = parseInt(sessionStorage.getItem('smart_admin_auth_exp') || '0', 10);
-                return ok && exp > Date.now();
-            } catch (e) { return false; }
-        }
+        // تنظيف أي بقايا غير آمنة لتجزئات كلمات المرور القديمة من التخزين المحلي
+        try {
+            localStorage.removeItem('smart_admin_pass_hash');
+            localStorage.removeItem('smart_admin_auth');
+            localStorage.removeItem('adminPassword');
+            sessionStorage.removeItem('smart_admin_server_token');
+            sessionStorage.removeItem('smart_admin_auth');
+            sessionStorage.removeItem('smart_admin_auth_exp');
+        } catch (e) {}
 
-        function lockAdminSession() {
-            try {
-                sessionStorage.removeItem('smart_admin_auth');
-                sessionStorage.removeItem('smart_admin_auth_exp');
-                localStorage.removeItem('smart_admin_auth');
-            } catch (e) {}
+        async function lockAdminSession() {
+            if (typeof AdminEngine !== 'undefined' && typeof AdminEngine.logoutSession === 'function') {
+                await AdminEngine.logoutSession();
+            }
             const lb = document.getElementById('admin-login-box');
             const mc = document.getElementById('admin-main-content');
             const inp = document.getElementById('admin-pass-input');
@@ -2881,8 +2875,18 @@
 
             const lb = document.getElementById('admin-login-box');
             const mc = document.getElementById('admin-main-content');
+            const errEl = document.getElementById('admin-login-error');
 
-            if (!isAdminSessionValid()) {
+            const sess = (typeof AdminEngine !== 'undefined' && typeof AdminEngine.checkSession === 'function')
+                ? await AdminEngine.checkSession()
+                : { ok: false, configured: false };
+
+            if (!sess.configured && errEl) {
+                errEl.textContent = '⚠️ لم يتم إعداد كلمة مرور الإدارة في الخادم (ADMIN_PASSWORD_PBKDF2) داخل Vercel.';
+                errEl.style.display = 'block';
+            }
+
+            if (!sess.ok) {
                 if (mc) mc.style.display = 'none';
                 if (lb) lb.style.display = 'block';
                 return;
@@ -3763,31 +3767,27 @@
                 }
 
                 let isVerified = false;
-                let serverToken = '';
+                let serverNotConfigured = false;
                 try {
                     const authRes = await fetch('/api/admin-auth', {
                         method: 'POST',
+                        credentials: 'same-origin',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ password: passVal })
                     });
                     if (authRes.status === 200) {
                         const authJson = await authRes.json();
-                        if (authJson && authJson.ok) {
-                            isVerified = true;
-                            serverToken = authJson.token || '';
-                        }
-                    } else if (authRes.status === 401) {
-                        isVerified = false;
-                    } else if (typeof AdminEngine !== 'undefined' && typeof AdminEngine.verifyPassword === 'function') {
-                        isVerified = await AdminEngine.verifyPassword(passVal);
+                        isVerified = Boolean(authJson && authJson.ok === true);
+                    } else if (authRes.status === 503) {
+                        serverNotConfigured = true;
                     }
                 } catch (netErr) {
-                    if (typeof AdminEngine !== 'undefined' && typeof AdminEngine.verifyPassword === 'function') {
-                        isVerified = await AdminEngine.verifyPassword(passVal);
-                    }
+                    isVerified = false;
                 }
-                if (serverToken) {
-                    try { sessionStorage.setItem('smart_admin_server_token', serverToken); } catch (e) {}
+
+                if (serverNotConfigured) {
+                    showLoginErr('⚠️ الدخول معطل: يجب إعداد ADMIN_PASSWORD_PBKDF2 و ADMIN_SESSION_SECRET في Vercel أولاً.');
+                    return;
                 }
 
                 if (!isVerified) {
@@ -3809,10 +3809,6 @@
                 if (window.SmartWatchdog && typeof SmartWatchdog.stopDangerAlarmSound === 'function') {
                     SmartWatchdog.stopDangerAlarmSound();
                 }
-                try {
-                    sessionStorage.setItem('smart_admin_auth', 'true');
-                    sessionStorage.setItem('smart_admin_auth_exp', String(Date.now() + 4 * 60 * 60 * 1000));
-                } catch(e) {}
 
                 const loginBox = document.getElementById('admin-login-box');
                 const mainContent = document.getElementById('admin-main-content');
@@ -9599,13 +9595,13 @@ function copyAdminCode(code) {
 
         // 🚀 تحديث الكاش ومزامنة السحابة وبث التحديث العالمي بضغطة واحدة
         async function handleUnifiedUpdateAndBroadcast() {
-            if (confirm('🚀 تحديث وبث الإصدار (v33.80):\n\nهل تود تحديث الكاش المحلي، ومزامنة السجلات، وبث التحديث الجديد لكافة هواتف وأجهزة المراجعين المتصلة فوراً؟')) {
+            if (confirm('🚀 تحديث وبث الإصدار (v33.81):\n\nهل تود تحديث الكاش المحلي، ومزامنة السجلات، وبث التحديث الجديد لكافة هواتف وأجهزة المراجعين المتصلة فوراً؟')) {
                 // 1. بث التحديث السحابي الشامل
                 try {
                     if (window.SmartCloudSync && typeof SmartCloudSync.broadcastAppVersionUpdate === 'function') {
                         SmartCloudSync.broadcastAppVersionUpdate({
-                            version: 'v33.80',
-                            title: 'تحديث المنظومة (v33.80)',
+                            version: 'v33.81',
+                            title: 'تحديث المنظومة (v33.81)',
                             timestamp: Date.now()
                         });
                     }
@@ -9628,17 +9624,17 @@ function copyAdminCode(code) {
         }
         window.handleUnifiedUpdateAndBroadcast = handleUnifiedUpdateAndBroadcast;
 
-        // بث رسالة التحديث الجديد الشامل (v33.80) لجميع الأجهزة والهواتف المتصلة بالعالم فوراً
+        // بث رسالة التحديث الجديد الشامل (v33.81) لجميع الأجهزة والهواتف المتصلة بالعالم فوراً
         function handleBroadcastGlobalVersion() {
-            if (confirm('هل تود بث رسالة التحديث الجديد (الإصدار v33.80) الآن لجميع الهواتف والأجهزة المتصلة حول العالم؟\n\nسيصل إشعار التحديث وتحديث الكاش بالعد التنازلي التلقائي لكافة المراجعين.')) {
+            if (confirm('هل تود بث رسالة التحديث الجديد (الإصدار v33.81) الآن لجميع الهواتف والأجهزة المتصلة حول العالم؟\n\nسيصل إشعار التحديث وتحديث الكاش بالعد التنازلي التلقائي لكافة المراجعين.')) {
                 if (window.SmartCloudSync && typeof SmartCloudSync.broadcastAppVersionUpdate === 'function') {
                     SmartCloudSync.broadcastAppVersionUpdate({
-                        version: 'v33.80',
-                        title: 'تحديث المنظومة (v33.80)',
+                        version: 'v33.81',
+                        title: 'تحديث المنظومة (v33.81)',
                         timestamp: Date.now()
                     });
                 }
-                alert('🚀 تم بنجاح بث إشعار التحديث العالمي (v33.80) عبر شبكة البث اللحظي MQTT و NTFY لكافة الأجهزة!');
+                alert('🚀 تم بنجاح بث إشعار التحديث العالمي (v33.81) عبر شبكة البث اللحظي MQTT و NTFY لكافة الأجهزة!');
             }
         }
         window.handleBroadcastGlobalVersion = handleBroadcastGlobalVersion;
@@ -10107,7 +10103,7 @@ function copyAdminCode(code) {
 
 <script>
 // ==========================================================================
-// 🎨 محرك الأيقونات الطبية الحديثة SVG وضبط التباين التلقائي في لوحة القيادة السريرية (v33.80)
+// 🎨 محرك الأيقونات الطبية الحديثة SVG وضبط التباين التلقائي في لوحة القيادة السريرية (v33.81)
 // ==========================================================================
 (function initAdminMedicalSvgIconAndContrastEngine() {
     const P = {
@@ -10281,7 +10277,7 @@ function copyAdminCode(code) {
 <script>
 // ===== تحديث تلقائي للوحة الإدارة: تقارن إصدارها بإصدار الأداة المنشور (sw.js) وتحدّث نفسها =====
 (function () {
-    const ADMIN_VER = 'v33.80';
+    const ADMIN_VER = 'v33.81';
     window.ADMIN_VER = ADMIN_VER;
     let busy = false;
     async function check(force) {

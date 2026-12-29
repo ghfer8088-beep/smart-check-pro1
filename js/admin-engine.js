@@ -4,50 +4,55 @@
 // ==========================================================================
 
 const AdminEngine = (function() {
-    const ADMIN_AUTH_SALT = 'SCP_ADMIN_SALT_2026:';
-    const DEFAULT_ADMIN_PASS_HASH = 'd710ca9ea77b27ff84a9c359082d9ff86d7a868d3028b93c4fb27df0554a0b2f';
-
-    async function hashAdminPassword(rawPass) {
-        const text = ADMIN_AUTH_SALT + String(rawPass || '');
-        if (typeof crypto !== 'undefined' && crypto.subtle) {
-            const buf = new TextEncoder().encode(text);
-            const digest = await crypto.subtle.digest('SHA-256', buf);
-            return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-        return '';
-    }
-
-    // التحقق من كلمة مرور الإدارة عبر بصمة SHA-256 المشفرة (أو السيرفر عند توفره)
+    // التحقق من كلمة مرور الإدارة يتم حصرياً عبر الخادم (/api/admin-auth) باستخدام PBKDF2 و HttpOnly Cookies.
+    // لا يتم تخزين أي Salt أو Hash أو كلمة مرور افتراضية في المتصفح أو LocalStorage نهائياً.
     async function verifyPassword(inputPassword) {
         if (!inputPassword) return false;
-        const inputHash = await hashAdminPassword(inputPassword);
-        let storedHash = null;
         try {
-            if (typeof SmartDB !== 'undefined' && typeof SmartDB.getSetting === 'function') {
-                storedHash = await SmartDB.getSetting('adminPasswordHash');
-            }
-        } catch (e) {}
-        if (!storedHash) {
-            try { storedHash = localStorage.getItem('smart_admin_pass_hash'); } catch (e) {}
+            const res = await fetch('/api/admin-auth', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password: String(inputPassword) })
+            });
+            if (!res.ok) return false;
+            const data = await res.json().catch(() => null);
+            return Boolean(data && data.ok === true);
+        } catch (e) {
+            return false;
         }
-        const expectedHash = storedHash || DEFAULT_ADMIN_PASS_HASH;
-        return Boolean(inputHash && inputHash === expectedHash);
     }
 
-    // تغيير كلمة المرور مع تخزين البصمة المشفرة فقط
-    async function updatePassword(newPassword) {
-        if (!newPassword || newPassword.length < 6) {
-            return { success: false, message: 'كلمة المرور يجب أن لا تقل عن 6 خانات' };
+    async function checkSession() {
+        try {
+            const res = await fetch('/api/admin-auth', {
+                method: 'GET',
+                credentials: 'same-origin',
+                cache: 'no-store'
+            });
+            const data = await res.json().catch(() => null);
+            return {
+                ok: Boolean(res.ok && data && data.ok),
+                configured: data ? data.configured !== false : true,
+                status: res.status
+            };
+        } catch (e) {
+            return { ok: false, configured: true, status: 0 };
         }
-        const newHash = await hashAdminPassword(newPassword);
-        if (!newHash) {
-            return { success: false, message: 'تعذر تشفير كلمة المرور في هذا المتصفح' };
-        }
-        try { localStorage.setItem('smart_admin_pass_hash', newHash); } catch (e) {}
-        if (typeof SmartDB !== 'undefined' && typeof SmartDB.setSetting === 'function') {
-            await SmartDB.setSetting('adminPasswordHash', newHash);
-        }
-        return { success: true, message: 'تم تحديث كلمة المرور وتشفيرها بنجاح' };
+    }
+
+    async function logoutSession() {
+        try {
+            await fetch('/api/admin-auth', { method: 'DELETE', credentials: 'same-origin' });
+        } catch (e) {}
+    }
+
+    // تغيير كلمة المرور يتطلب التحقق من الجلسة وكلمة المرور الحالية عبر السيرفر (تُدار عبر Environment Variables في Vercel)
+    async function updatePassword() {
+        return {
+            success: false,
+            message: 'تُدار كلمة مرور الإدارة بأمان على الخادم عبر متغير البيئة ADMIN_PASSWORD_PBKDF2 في Vercel لضمان عدم تخزين أي تجزئة في المتصفح.'
+        };
     }
 
     // استخراج تقرير إحصائي شامل وترتيب المرضى (الأحدث أولاً في أعلى القائمة)
@@ -1796,6 +1801,8 @@ const AdminEngine = (function() {
 
     return {
         verifyPassword,
+        checkSession,
+        logoutSession,
         updatePassword,
         loadPatientsOverview,
         setPatientSessionTiming,

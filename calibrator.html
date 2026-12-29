@@ -709,14 +709,18 @@
             URL.revokeObjectURL(url);
         }
 
-        // البدء عند التحميل بعد التحقق الأمني
-        document.addEventListener('DOMContentLoaded', () => {
-            const ok = sessionStorage.getItem('smart_admin_auth') === 'true'
-                && parseInt(sessionStorage.getItem('smart_admin_auth_exp') || '0', 10) > Date.now();
-            if (ok) {
-                renderCanvas();
-                return;
-            }
+        // البدء عند التحميل بعد التحقق الأمني من الخادم (HttpOnly Cookie + PBKDF2)
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const checkRes = await fetch('/api/admin-auth', { method: 'GET', credentials: 'same-origin', cache: 'no-store' });
+                if (checkRes.ok) {
+                    const j = await checkRes.json().catch(() => null);
+                    if (j && j.ok) {
+                        renderCanvas();
+                        return;
+                    }
+                }
+            } catch (e) {}
             const overlay = document.createElement('div');
             overlay.id = 'calibrator-auth-overlay';
             overlay.style.cssText = 'position:fixed;inset:0;background:#080c14;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;';
@@ -739,21 +743,29 @@
                     if (err) { err.textContent = '⛔ تم تعليق الدخول مؤقتاً. حاول لاحقاً.'; err.style.display = 'block'; }
                     return;
                 }
-                const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('SCP_ADMIN_SALT_2026:' + val));
-                const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-                const expected = localStorage.getItem('smart_admin_pass_hash') || 'd710ca9ea77b27ff84a9c359082d9ff86d7a868d3028b93c4fb27df0554a0b2f';
-                if (hex === expected) {
-                    localStorage.removeItem('smart_admin_fail_count');
-                    sessionStorage.setItem('smart_admin_auth', 'true');
-                    sessionStorage.setItem('smart_admin_auth_exp', String(Date.now() + 4 * 60 * 60 * 1000));
-                    overlay.remove();
-                    renderCanvas();
-                } else {
-                    const fails = parseInt(localStorage.getItem('smart_admin_fail_count') || '0', 10) + 1;
-                    localStorage.setItem('smart_admin_fail_count', String(fails));
-                    if (fails >= 5) localStorage.setItem('smart_admin_lockout_until', String(Date.now() + 5 * 60 * 1000));
-                    if (err) { err.textContent = '❌ كلمة المرور غير صحيحة'; err.style.display = 'block'; }
-                }
+                try {
+                    const res = await fetch('/api/admin-auth', {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ password: val })
+                    });
+                    if (res.ok) {
+                        localStorage.removeItem('smart_admin_fail_count');
+                        overlay.remove();
+                        renderCanvas();
+                        return;
+                    }
+                    if (res.status === 503 && err) {
+                        err.textContent = '⚠️ الدخول معطل: يجب إعداد ADMIN_PASSWORD_PBKDF2 في Vercel أولاً.';
+                        err.style.display = 'block';
+                        return;
+                    }
+                } catch (e) {}
+                const fails = parseInt(localStorage.getItem('smart_admin_fail_count') || '0', 10) + 1;
+                localStorage.setItem('smart_admin_fail_count', String(fails));
+                if (fails >= 5) localStorage.setItem('smart_admin_lockout_until', String(Date.now() + 5 * 60 * 1000));
+                if (err) { err.textContent = '❌ كلمة المرور غير صحيحة'; err.style.display = 'block'; }
             };
             document.getElementById('cal-pass-btn').addEventListener('click', verifyCal);
             document.getElementById('cal-pass-input').addEventListener('keyup', (e) => { if (e.key === 'Enter') verifyCal(); });
