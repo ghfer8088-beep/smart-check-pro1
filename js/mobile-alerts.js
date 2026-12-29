@@ -217,26 +217,41 @@ const SmartMobileAlerts = (function() {
         }
     }
 
-    // إرسال طلب نشر مفرد إلى ntfy.sh بصيغة نصية خفيفة لتفادي CORS Preflight وإعادة المحاولة عند التعثر
+    // إرسال الإشعار عبر وسيط الخادم الآمن (/api/notify) لإخفاء القناة السرية عن المتصفح
     async function publishNtfyPayload(payloadObj, allowRetry = true) {
-        const bodyStr = JSON.stringify(fitPayloadUnderLimit(payloadObj, 1400));
+        const safePayload = fitPayloadUnderLimit(payloadObj, 1400);
         try {
+            if (typeof window !== 'undefined' && window.location && /^https?:/i.test(window.location.protocol)) {
+                const proxyResp = await fetch('/api/notify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    keepalive: true,
+                    body: JSON.stringify({
+                        title: safePayload.title,
+                        message: safePayload.message,
+                        priority: safePayload.priority || 5,
+                        tags: safePayload.tags || ['bell'],
+                        actions: safePayload.actions
+                    })
+                });
+                if (proxyResp.ok) {
+                    return { ok: true, id: 'server_proxy' };
+                }
+            }
             const resp = await fetch('https://ntfy.sh', {
                 method: 'POST',
                 mode: 'cors',
                 credentials: 'omit',
                 keepalive: true,
                 headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-                body: bodyStr
+                body: JSON.stringify(safePayload)
             });
             if (!resp.ok) {
                 throw new Error('HTTP ' + resp.status);
             }
             const res = await resp.json().catch(() => ({}));
-            console.log(`[MobileAlerts] Push notification delivered via NTFY [${payloadObj.topic}]:`, res?.id || 'OK');
             return { ok: true, id: res?.id || 'OK' };
         } catch (err) {
-            console.warn(`[MobileAlerts] Push error [${payloadObj.topic}]:`, err);
             if (allowRetry) {
                 await new Promise(resolve => setTimeout(resolve, 2500));
                 return publishNtfyPayload(payloadObj, false);

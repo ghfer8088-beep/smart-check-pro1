@@ -1490,23 +1490,16 @@ ${history.map(h => `${h.sender === 'bot' ? 'الطبيب' : 'المريض'}: ${h
         for (const key of keysToTry) {
             for (const model of candidateModels) {
                 try {
-                    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`;
                     const controller = new AbortController();
-                    // ✅ مهلة 12000ms كافية لاستجابة النموذج السريري دون انقطاع مبكر
                     const timeoutId = setTimeout(() => controller.abort(), 12000);
 
-                    const response = await fetch(url, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            contents: [{ parts: [{ text: promptText }] }],
-                            generationConfig: {
-                                temperature,
-                                maxOutputTokens: Math.min(maxTokens || 1024, 4096)
-                            }
-                        }),
-                        signal: controller.signal
-                    });
+                    const response = await WADA3AN_AI_CONFIG.fetchGemini(model, {
+                        contents: [{ parts: [{ text: promptText }] }],
+                        generationConfig: {
+                            temperature,
+                            maxOutputTokens: Math.min(maxTokens || 1024, 4096)
+                        }
+                    }, 'v1beta', controller.signal, key);
                     clearTimeout(timeoutId);
 
                     if (response.ok) {
@@ -2104,7 +2097,6 @@ ${history.map(h => `${h.sender === 'bot' ? 'الطبيب' : 'المريض'}: ${h
 
         // دالة مساعدة لإرسال طلب TTS لمفتاح ونموذج محددين
         const tryTtsRequest = async (apiKey, modelName) => {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
             const payload = {
                 contents: [{ parts: [{ text: cleanText }] }],
                 generationConfig: {
@@ -2119,12 +2111,7 @@ ${history.map(h => `${h.sender === 'bot' ? 'الطبيب' : 'المريض'}: ${h
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 6000);
             try {
-                const res = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload),
-                    signal: controller.signal
-                });
+                const res = await WADA3AN_AI_CONFIG.fetchGemini(modelName, payload, 'v1beta', controller.signal, apiKey);
                 clearTimeout(timeoutId);
                 return res;
             } catch (e) {
@@ -2346,19 +2333,14 @@ ${(history || []).map(h => `${h.sender === 'bot' ? 'الطبيب' : 'المرا�
 
             for (const model of candidateAudioModels) {
                 try {
-                    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`;
                     const controller = new AbortController();
                     const timeoutId = setTimeout(() => controller.abort(), 7500);
 
-                    const res = await fetch(url, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload),
-                        signal: controller.signal
-                    });
+                    const res = await WADA3AN_AI_CONFIG.fetchGemini(model, payload, 'v1beta', controller.signal, key);
                     clearTimeout(timeoutId);
 
                     if (res.ok) {
+                        const data = await res.json();
                         const parts = data?.candidates?.[0]?.content?.parts || [];
                         const realPart = parts.find(p => !p.thought) || parts[0];
                         const rawReply = realPart?.text || '';

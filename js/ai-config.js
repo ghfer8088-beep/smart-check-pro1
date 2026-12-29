@@ -20,40 +20,28 @@ const WADA3AN_AI_CONFIG = {
     BASE_URL: 'https://generativelanguage.googleapis.com/',
     PROXY_URL: '/api/gemini',
 
-    // التحقق من صلاحية مفتاح Google Gemini الرسمي (يدعم بادئة AIzaSy ومفاتيح Google AI Studio الحديثة AQ.)
+    // المفتاح محفوظ سراً في السيرفر (/api/gemini) ولا يُكشف في المتصفح
+    DEFAULT_API_KEY: '',
+    KEY_POOL: [],
+    _currentPoolIndex: 0,
+    _exhaustedKeys: new Map(),
+
+    isProxyAvailable: function() {
+        return typeof window !== 'undefined' && window.location && /^https?:/i.test(window.location.protocol) && Boolean(window.location.hostname);
+    },
+
     isValidApiKey: function(key) {
         if (!key || typeof key !== 'string') return false;
         const clean = key.trim();
+        if (clean === '__SERVER_PROXY__') return true;
         return (clean.startsWith('AIzaSy') || clean.startsWith('AQ.Ab8') || clean.startsWith('AQ.')) && clean.length >= 35;
     },
 
-    // المفتاح المدمج الافتراضي لـ «وداعاً للألم»
-    DEFAULT_API_KEY: (function() {
-        try { return atob('QVEuQWI4Uk42SzVXelEtRFNsTUF1RXhvbldMbVk2TmlIbmJtSWFWdGIzQWlSSE1OekZfSXc='); } catch(e) { return ''; }
-    })(),
-
-    // حوض المفاتيح السحابية الموزعة (API Key Rotation Pool)
-    // 10 مفاتيح سحابية معتمدة ومؤكدة توفر آلاف الاستدعاءات السريرية المجانية يومياً لجميع الزوار
-    KEY_POOL: [
-        'QVEuQWI4Uk42SzVXelEtRFNsTUF1RXhvbldMbVk2TmlIbmJtSWFWdGIzQWlSSE1OekZfSXc=',
-        'QVEuQWI4Uk42SnpfWllVRC1fOUg3LTRlRUVCUE1NakRxT09ySWFNWDlSbURSZXY1RWhaQUE=',
-        'QVEuQWI4Uk42TEJXOC1nRUp2Q0Y4dHpZdU84Y0JJNjhyVklwTmNKODNvX1prWVRZeUxyclE=',
-        'QVEuQWI4Uk42TFZLVVpObldtY2VydXJRLXBVZnNuY0dLS01JSHkwakxmYXpCeVJGUEtFZFE=',
-        'QVEuQWI4Uk42Smthd1dJR0JmalQzNjZUZXZSUFN4bExtYThlWG5Gb3lCeklpeUFjUkw3eVE=',
-        'QVEuQWI4Uk42SWVKSmdVUVhjbFN4QkdFRzMtRjhUdUhwYWpQQ3dhcFFrbUw3SEhVaGJlU0E=',
-        'QVEuQWI4Uk42THQ5MzE1dVJvMjhNUU43SmNScXpFeUtWMHkycTU5V2hybVM3M2xSUGtjVGc=',
-        'QVEuQWI4Uk42STZGX1FkbG9XOFl0VjZsMDlkbXF6Mk5YaDhaa05VVllhZnNrTFdQT056bUE=',
-        'QVEuQWI4Uk42SXM3N3h4Y3N0blpSOW1EcUU0MGN1NkpKMHZtU1BlYVoxU2ROdFptc21uNkE=',
-        'QVEuQWI4Uk42STg3dGw2aDlySlljUUlpd29wRk85WW9oS29sZTloYWwxckRvZ2tETmdNeFE='
-    ].map(k => { try { return atob(k); } catch(e) { return k; } }),
-    _currentPoolIndex: 0,
-    _exhaustedKeys: new Map(), // مفتاح -> وقت انتهاء فترة التهدئة
-
-    // الحصول على كافة مفاتيح الحوض (المدمجة + المضافة محلياً)
+    // الحصول على المفاتيح (الخادم الوسيط أولاً، أو أي مفتاح محلي مضاف يدوياً)
     getPoolKeys: function() {
-        const pool = [...this.KEY_POOL];
-        if (this.isValidApiKey(this.DEFAULT_API_KEY) && !pool.includes(this.DEFAULT_API_KEY.trim())) {
-            pool.unshift(this.DEFAULT_API_KEY.trim());
+        const pool = [];
+        if (this.isProxyAvailable()) {
+            pool.push('__SERVER_PROXY__');
         }
         try {
             const extraKeys = JSON.parse(localStorage.getItem('wada3an_gemini_api_keys_pool') || '[]');
@@ -190,26 +178,39 @@ const WADA3AN_AI_CONFIG = {
     testConnection: async function(customKey) {
         const keyToTest = customKey || this.getApiKey();
         if (!this.isValidApiKey(keyToTest)) {
-            return { success: false, message: 'مفتاح غير صالح. يرجى التأكد من نسخ المفتاح الصحيح من Google AI Studio.' };
+            return { success: false, message: 'مفتاح غير صالح أو الخادم غير متصل.' };
         }
-
         try {
-            const testModel = this.DEFAULT_MODEL || 'gemini-3.6-flash';
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${testModel}:generateContent?key=${keyToTest}`;
-            const res = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ contents: [{ parts: [{ text: 'اختبار' }] }] })
-            });
-
+            const testModel = this.DEFAULT_MODEL || 'gemini-3.1-flash-lite';
+            const res = await this.fetchGemini(testModel, { contents: [{ parts: [{ text: 'اختبار' }] }] }, 'v1beta', null, keyToTest);
             if (res.ok) {
-                return { success: true, message: 'تم الاتصال بنجاح بمحرك Google Gemini!' };
-            } else {
-                return { success: false, message: `فشل الاتصال: كود الخطأ (${res.status})` };
+                return { success: true, message: 'تم الاتصال بنجاح بمحرك Google Gemini عبر الخادم الآمن!' };
             }
+            return { success: false, message: `فشل الاتصال: كود الخطأ (${res.status})` };
         } catch (e) {
             return { success: false, message: `خطأ اتصال: ${e.message}` };
         }
+    },
+
+    fetchGemini: async function(model, payload, apiVersion = 'v1beta', signal = null, explicitKey = '') {
+        const selectedModel = model || this.DEFAULT_MODEL;
+        const apiVer = apiVersion || 'v1beta';
+        const key = explicitKey || this.getApiKey();
+        if (key === '__SERVER_PROXY__' || (!key && this.isProxyAvailable())) {
+            return fetch(this.PROXY_URL || '/api/gemini', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ model: selectedModel, apiVersion: apiVer, payload }),
+                signal: signal || undefined
+            });
+        }
+        const url = `${this.BASE_URL}${apiVer}/models/${selectedModel}:generateContent?key=${encodeURIComponent(key)}`;
+        return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: signal || undefined
+        });
     },
 
     // حفظ المفتاح في التخزين المحلي الآمن
