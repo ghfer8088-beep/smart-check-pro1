@@ -18,6 +18,7 @@ const WADA3AN_AI_CONFIG = {
     DEFAULT_MODEL: 'gemini-3.1-flash-lite',
 
     BASE_URL: 'https://generativelanguage.googleapis.com/',
+    PROXY_URL: '/api/gemini',
 
     // التحقق من صلاحية مفتاح Google Gemini الرسمي (يدعم بادئة AIzaSy ومفاتيح Google AI Studio الحديثة AQ.)
     isValidApiKey: function(key) {
